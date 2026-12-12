@@ -1,0 +1,8 @@
+-- Create each measure individually in Power BI Desktop.
+Total Bookings = COUNTROWS(Bookings)
+Canceled Bookings = SUM(Bookings[is_canceled])
+Cancellation Rate = DIVIDE([Canceled Bookings], [Total Bookings])
+Non Canceled Bookings = [Total Bookings] - [Canceled Bookings]
+Average Lead Time = AVERAGE(Bookings[lead_time])
+-- Create this separately as a calculated column:
+Lead Sort = SWITCH(Bookings[lead_band], "0-7", 1, "8-30", 2, "31-90", 3, "91+", 4, 99)

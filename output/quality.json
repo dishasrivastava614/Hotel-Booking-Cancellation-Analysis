@@ -1,0 +1,14 @@
+{
+  "dataset": "hotels.csv",
+  "raw_rows": 119390,
+  "missing_country_rows": 488,
+  "zero_night_rows": 715,
+  "exact_duplicate_candidates": 31994,
+  "invalid_key_rows": 0,
+  "excluded_rows": 715,
+  "retained_rows": 118675,
+  "canceled": 44189,
+  "cancellation_rate_pct": 37.2353,
+  "deduplicated_sensitivity_rate_pct": 27.6627,
+  "crosscheck": "Python vs SQLite aggregation: PASS (Oracle not executed)"
+}
