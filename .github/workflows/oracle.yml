@@ -1,0 +1,49 @@
+name: Oracle verification
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'sql/**'
+      - '.github/workflows/oracle.yml'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      oracle:
+        image: gvenzl/oracle-free:23-slim-faststart
+        env:
+          ORACLE_PASSWORD: LocalTestOnly123
+          APP_USER: hoteltest
+          APP_USER_PASSWORD: HotelTestOnly123
+        ports:
+          - 1521:1521
+        options: >-
+          --health-cmd healthcheck.sh
+          --health-interval 15s
+          --health-timeout 10s
+          --health-retries 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install oracledb
+
+      - name: Execute and verify Oracle SQL
+        env:
+          ORACLE_USER: hoteltest
+          ORACLE_PASSWORD: HotelTestOnly123
+          ORACLE_DSN: localhost:1521/FREEPDB1
+        run: python sql/05_verify_oracle.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oracle-verification
+          path: oracle_verification.json
